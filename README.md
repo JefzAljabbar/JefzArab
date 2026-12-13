@@ -1,1 +1,10 @@
 # JefzArab
+Belajar nahwu, shorof, dan i'lal dari dasar sampai lanjut. Dua mode: Normal (seperti buku) dan Animasi (suara + teks bergerak).
+
+## Rilis APK
+1. Buat repository GitHub, upload semua isi folder ini ke branch `main`.
+2. Tab **Actions** akan otomatis membangun APK. Hasilnya di tab **Releases**.
+3. (Opsional, agar APK bisa di-update tanpa uninstall) isi Secrets: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`.
+
+## Menambah isi
+Edit `app/src/main/assets/books.json`. Tiap pelajaran berisi `steps`; tiap step punya `ar` (teks Arab, opsional) dan `text` (penjelasan).

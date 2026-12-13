@@ -1,0 +1,122 @@
+{
+  "levels": [
+    {
+      "title": "Tingkat Dasar (Pemula)",
+      "books": [
+        {
+          "id": "jurumiyah", "title": "Al-Jurumiyah", "subtitle": "Nahwu",
+          "lessons": [
+            {
+              "title": "1. Pengertian Kalam",
+              "steps": [
+                {"ar": "الْكَلَامُ هُوَ اللَّفْظُ الْمُرَكَّبُ الْمُفِيدُ بِالْوَضْعِ",
+                 "text": "Ini kalimat pembuka Matan Al-Jurumiyah. Artinya: kalam adalah lafaz yang tersusun, berfaedah, dan sesuai penetapan bahasa Arab. Ada empat syarat. Kita bahas satu per satu."},
+                {"ar": "اللَّفْظُ",
+                 "text": "Syarat pertama: lafaz, yaitu suara atau ucapan yang keluar dari mulut. Tulisan atau isyarat saja belum disebut kalam dalam ilmu nahwu."},
+                {"ar": "الْمُرَكَّبُ",
+                 "text": "Syarat kedua: tersusun, yaitu terdiri dari dua kata atau lebih. Contohnya: قَامَ زَيْدٌ. Ada kata qaama dan kata Zaidun."},
+                {"ar": "الْمُفِيدُ",
+                 "text": "Syarat ketiga: berfaedah, yaitu pendengar paham dan tidak menunggu kelanjutan. قَامَ زَيْدٌ artinya Zaid telah berdiri. Ini sudah kalam. Bandingkan dengan إِنْ قَامَ زَيْدٌ yang artinya jika Zaid berdiri. Itu belum kalam, karena pendengar masih menunggu lanjutannya."},
+                {"ar": "بِالْوَضْعِ",
+                 "text": "Syarat keempat: sesuai wadh', yaitu sesuai aturan yang ditetapkan oleh orang Arab. Jadi kalimat dalam bahasa lain tidak disebut kalam menurut ilmu nahwu."},
+                {"ar": "وَأَقْسَامُهُ ثَلَاثَةٌ: اسْمٌ، وَفِعْلٌ، وَحَرْفٌ جَاءَ لِمَعْنًى",
+                 "text": "Kalam terbagi tiga: isim atau kata benda, fi'il atau kata kerja, dan huruf yang datang membawa makna. Pelajaran berikutnya membahas ciri-ciri isim."}
+              ]
+            },
+            {
+              "title": "2. Tanda-tanda Isim",
+              "steps": [
+                {"ar": "فَالِاسْمُ يُعْرَفُ بِالْخَفْضِ، وَالتَّنْوِينِ، وَدُخُولِ الْأَلِفِ وَاللَّامِ، وَحُرُوفِ الْخَفْضِ",
+                 "text": "Isim dikenali dengan empat tanda: khafdh, tanwin, masuknya alif lam, dan huruf-huruf khafdh. Cukup salah satu tanda ada, maka kata itu isim."},
+                {"ar": "الْخَفْضُ: لِلْبَيْتِ",
+                 "text": "Tanda pertama: khafdh, yaitu harakat kasrah di akhir kata. Contoh: لِلْبَيْتِ, artinya untuk rumah. Kata الْبَيْتِ berharakat kasrah, maka ia isim."},
+                {"ar": "التَّنْوِينُ: كِتَابٌ",
+                 "text": "Tanda kedua: tanwin, yaitu bunyi nun mati di akhir kata yang ditulis dengan dua harakat. Contoh: كِتَابٌ, artinya sebuah buku."},
+                {"ar": "الْكِتَابُ",
+                 "text": "Tanda ketiga: masuknya alif lam di awal kata. Contoh: الْكِتَابُ, artinya buku itu."},
+                {"ar": "فِي الْمَسْجِدِ",
+                 "text": "Tanda keempat: didahului huruf khafdh, seperti مِنْ, إِلَى, عَنْ, عَلَى, فِي. Contoh: فِي الْمَسْجِدِ, artinya di dalam masjid. Kata sesudah huruf khafdh pasti isim."}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "amtsilati", "title": "Amtsilatut Tashrifiyah", "subtitle": "Shorof",
+          "lessons": [
+            {
+              "title": "1. Tashrif Istilahi: نَصَرَ",
+              "steps": [
+                {"ar": "نَصَرَ - يَنْصُرُ - نَصْرًا",
+                 "text": "Tashrif adalah perubahan satu kata dasar menjadi bentuk-bentuk lain. Pada contoh ini ada tiga bentuk utama: fi'il madhi, fi'il mudhari', dan mashdar."},
+                {"ar": "نَصَرَ",
+                 "text": "Fi'il madhi: kata kerja yang menunjukkan perbuatan yang sudah terjadi. نَصَرَ artinya dia laki-laki satu telah menolong."},
+                {"ar": "يَنْصُرُ",
+                 "text": "Fi'il mudhari': kata kerja yang menunjukkan perbuatan yang sedang atau akan terjadi. يَنْصُرُ artinya dia sedang atau akan menolong. Cirinya diawali salah satu huruf أ ن ي ت."},
+                {"ar": "نَصْرًا",
+                 "text": "Mashdar: kata benda dari perbuatan itu. نَصْرًا artinya pertolongan atau menolong."}
+              ]
+            },
+            {
+              "title": "2. Tashrif Lughawi: نَصَرَ",
+              "steps": [
+                {"ar": "نَصَرَ، نَصَرَا، نَصَرُوا",
+                 "text": "Baris pertama untuk orang ketiga laki-laki. نَصَرَ: dia satu orang telah menolong. نَصَرَا: mereka berdua. نَصَرُوا: mereka semua, tiga orang atau lebih."},
+                {"ar": "نَصَرَتْ، نَصَرَتَا، نَصَرْنَ",
+                 "text": "Baris kedua untuk orang ketiga perempuan. نَصَرَتْ: dia perempuan telah menolong. نَصَرَتَا: mereka perempuan berdua. نَصَرْنَ: mereka perempuan, tiga atau lebih."},
+                {"ar": "نَصَرْتُ، نَصَرْنَا",
+                 "text": "Dua bentuk orang pertama. نَصَرْتُ: saya telah menolong. نَصَرْنَا: kami atau kita telah menolong. Lengkapnya ada 14 bentuk, termasuk orang kedua. Tahap berikutnya kita lengkapi."}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "qawaidul-ilal", "title": "Qawaidul I'lal", "subtitle": "I'lal",
+          "lessons": [
+            {
+              "title": "1. Wawu Berharakat Setelah Fathah",
+              "steps": [
+                {"ar": "قَوَلَ ← قَالَ",
+                 "text": "I'lal adalah perubahan huruf illat, yaitu alif, wawu, atau ya', agar lebih ringan diucapkan. Contoh pertama: bentuk asal قَوَلَ berubah menjadi قَالَ, artinya dia telah berkata."},
+                {"ar": "قَوَلَ",
+                 "text": "Perhatikan susunan قَوَلَ. Huruf qaf berharakat fathah, lalu ada wawu yang juga berharakat. Ini keadaan yang berat diucapkan."},
+                {"ar": "قَالَ",
+                 "text": "Kaidahnya: wawu atau ya' yang berharakat, dan huruf sebelumnya berharakat fathah, diganti menjadi alif. Maka wawu pada قَوَلَ diganti alif menjadi قَالَ."},
+                {"ar": "بَيَعَ ← بَاعَ",
+                 "text": "Kaidah yang sama berlaku untuk ya'. بَيَعَ menjadi بَاعَ, artinya dia telah menjual. Hafalkan pola: fathah, lalu wawu atau ya' berharakat, menjadi fathah dan alif."}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Tingkat Menengah",
+      "books": [
+        {"id": "mutammimah", "title": "Mutammimah Al-Jurumiyah", "subtitle": "Nahwu", "lessons": []},
+        {"id": "imrithi", "title": "Nadzam Imrithi", "subtitle": "Nahwu", "lessons": []},
+        {"id": "kailani", "title": "Kailani", "subtitle": "Shorof", "lessons": []}
+      ]
+    },
+    {
+      "title": "Tingkat Lanjut",
+      "books": [
+        {
+          "id": "alfiyah", "title": "Alfiyah Ibnu Malik", "subtitle": "Nahwu",
+          "lessons": [
+            {
+              "title": "1. Bait Kalam",
+              "steps": [
+                {"ar": "كَلَامُنَا لَفْظٌ مُفِيدٌ كَاسْتَقِمْ ... وَاسْمٌ وَفِعْلٌ ثُمَّ حَرْفٌ الْكَلِمْ",
+                 "text": "Ibnu Malik menyampaikan definisi yang sama dengan Al-Jurumiyah, tetapi dalam bentuk nadzam. Kalam adalah lafaz yang berfaedah, seperti استقم yang artinya berdirilah dengan lurus."},
+                {"ar": "وَاسْمٌ وَفِعْلٌ ثُمَّ حَرْفٌ الْكَلِمْ",
+                 "text": "Bagian kedua bait ini menjelaskan bahwa kalim, yaitu kata, terdiri dari isim, fi'il, dan huruf. Kalam terbentuk dari susunan kalimat-kalimat ini."}
+              ]
+            }
+          ]
+        },
+        {"id": "ibnu-aqil", "title": "Syarah Ibnu Aqil", "subtitle": "Nahwu", "lessons": []},
+        {"id": "syafiyah", "title": "Asy-Syafiyah", "subtitle": "Shorof", "lessons": []}
+      ]
+    }
+  ]
+}
