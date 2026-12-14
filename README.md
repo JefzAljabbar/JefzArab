@@ -7,4 +7,5 @@ Belajar nahwu, shorof, dan i'lal dari dasar sampai lanjut. Dua mode: Normal (sep
 3. (Opsional, agar APK bisa di-update tanpa uninstall) isi Secrets: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`.
 
 ## Menambah isi
-Edit `app/src/main/assets/books.json`. Tiap pelajaran berisi `steps`; tiap step punya `ar` (teks Arab, opsional) dan `text` (penjelasan).
+Daftar kitab ada di `app/src/main/assets/books.json`. Isi tiap kitab ada di `app/src/main/assets/books/<id>.json`.
+Setiap step punya: `text` (wajib), `ar`, `tree` (bagan pohon), `table`, `dalil`, `note`.

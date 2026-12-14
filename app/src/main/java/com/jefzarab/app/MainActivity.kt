@@ -4,29 +4,24 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 class MainActivity : ComponentActivity() {
     private lateinit var narrator: Narrator
@@ -43,8 +38,6 @@ class MainActivity : ComponentActivity() {
         narrator.shutdown()
     }
 }
-
-private val Green = Color(0xFF1B5E20)
 
 @Composable
 fun App(levels: List<Level>, narrator: Narrator) {
@@ -124,18 +117,9 @@ fun BookScreen(book: Book, onBack: () -> Unit, onLesson: (Lesson) -> Unit) {
                         Text(l.title, Modifier.padding(16.dp), style = MaterialTheme.typography.titleMedium)
                     }
                 }
+                item { Spacer(Modifier.height(24.dp)) }
             }
         }
-    }
-}
-
-@Composable
-fun Arabic(t: String, size: TextUnit = 30.sp, modifier: Modifier = Modifier) {
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-        Text(
-            t, fontSize = size, lineHeight = size * 1.7f, textAlign = TextAlign.Center,
-            color = Green, modifier = modifier.fillMaxWidth()
-        )
     }
 }
 
@@ -160,69 +144,93 @@ fun LessonScreen(lesson: Lesson, narrator: Narrator, onBack: () -> Unit) {
     }
 }
 
-/** Mode Normal: tampil seperti halaman buku. */
+/** Mode Normal: halaman buku, semua langsung tampil. */
 @Composable
 fun NormalMode(lesson: Lesson) {
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         item { Spacer(Modifier.height(12.dp)) }
-        items(lesson.steps) { s ->
-            if (s.ar.isNotBlank()) {
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFFF1F8E9)),
-                    modifier = Modifier.fillMaxWidth()
-                ) { Arabic(s.ar, 28.sp, Modifier.padding(14.dp)) }
-                Spacer(Modifier.height(8.dp))
-            }
-            Text(s.text, style = MaterialTheme.typography.bodyLarge)
-            Spacer(Modifier.height(20.dp))
+        itemsIndexed(lesson.steps) { _, s ->
+            StepBlocks(s, s.text, 99, 99)
+            Spacer(Modifier.height(10.dp))
+            Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFFE0E0E0)))
+            Spacer(Modifier.height(16.dp))
         }
     }
 }
 
-/** Mode Animasi: guru "mengajar" langkah demi langkah, suara + teks isi buku berjalan bersamaan. */
+private fun stepSec(s: Step): Float =
+    1.5f + s.ar.length * 0.09f + s.text.length * 0.07f +
+        (s.dalil?.ar?.length ?: 0) * 0.09f + s.note.length * 0.07f
+
+private fun fmt(sec: Float): String {
+    val s = sec.toInt()
+    return "%d:%02d".format(s / 60, s % 60)
+}
+
+/** Mode Animasi: guru mengajar. Suara, teks isi buku, bagan, dan tabel muncul berurutan. */
 @Composable
 fun AnimMode(lesson: Lesson, narrator: Narrator) {
     val steps = lesson.steps
     if (steps.isEmpty()) return
+
     var idx by remember { mutableIntStateOf(0) }
     var playing by remember { mutableStateOf(false) }
+    var ended by remember { mutableStateOf(false) }
     var shown by remember { mutableIntStateOf(0) }
+    var stage by remember { mutableIntStateOf(99) }
+    var reveal by remember { mutableIntStateOf(99) }
+    var speed by remember { mutableFloatStateOf(1f) }
+    var restart by remember { mutableIntStateOf(0) }
+    var seeking by remember { mutableStateOf(false) }
+    var seekPos by remember { mutableFloatStateOf(0f) }
     val step = steps[idx]
 
     DisposableEffect(Unit) { onDispose { narrator.stop() } }
 
-    LaunchedEffect(idx, playing) {
+    LaunchedEffect(idx, playing, restart) {
         if (!playing) {
-            narrator.stop()
+            narrator.stop(); stage = 99; reveal = 99
             return@LaunchedEffect
         }
-        shown = 0
+        val sp = speed
+        shown = 0; reveal = 0; stage = 1
         if (step.ar.isNotBlank()) {
-            if (!narrator.say(step.ar, true)) delay(1800)
+            if (!narrator.say(step.ar, true, sp)) delay((1500 / sp).toLong())
         }
+        stage = 2
         coroutineScope {
-            val typer = launch {
-                while (shown < step.text.length) { delay(60); shown++ }
+            val depth = step.tree?.depth() ?: 0
+            val grow = launch {
+                for (i in 0..depth) { reveal = i; delay((900 / sp).toLong()) }
+                reveal = 99
             }
-            val spoke = narrator.say(step.text, false)
+            val typer = launch {
+                while (shown < step.text.length) { delay((60 / sp).toLong()); shown++ }
+            }
+            val spoke = narrator.speakMixed(step.text, sp)
             if (spoke) typer.cancel() else typer.join()
+            grow.join()
         }
         shown = step.text.length
-        delay(900)
-        if (idx < steps.lastIndex) { shown = 0; idx++ } else playing = false
+        step.dalil?.let {
+            stage = 3
+            if (!narrator.say(it.ar.replace("•", " "), true, sp)) delay((1800 / sp).toLong())
+        }
+        if (step.note.isNotBlank()) {
+            stage = 4
+            if (!narrator.speakMixed(step.note, sp)) delay((1500 / sp).toLong())
+        }
+        stage = 99
+        delay(700)
+        if (idx < steps.lastIndex) idx++ else { playing = false; ended = true }
     }
 
     val text = if (playing) step.text.take(shown) else step.text
+    val shownIdx = if (seeking) seekPos.roundToInt() else idx
+    val total = steps.map { stepSec(it) }.sum() / speed
+    val elapsed = steps.take(shownIdx).map { stepSec(it) }.sum() / speed
 
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
-        LinearProgressIndicator(
-            progress = { (idx + 1f) / steps.size }, modifier = Modifier.fillMaxWidth()
-        )
-        Text(
-            "Langkah ${idx + 1} dari ${steps.size}",
-            style = MaterialTheme.typography.labelMedium,
-            modifier = Modifier.padding(top = 6.dp)
-        )
+    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp)) {
         if (narrator.checked && (!narrator.idOk || !narrator.arOk)) {
             Text(
                 "Suara " + listOfNotNull(
@@ -231,49 +239,59 @@ fun AnimMode(lesson: Lesson, narrator: Narrator) {
                 ).joinToString(" & ") +
                     " belum terpasang. Pasang di Pengaturan > Text-to-speech. Teks tetap berjalan tanpa suara.",
                 style = MaterialTheme.typography.bodySmall, color = Color(0xFFB71C1C),
-                modifier = Modifier.padding(top = 6.dp)
+                modifier = Modifier.padding(bottom = 6.dp)
             )
         }
-        Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Spacer(Modifier.height(20.dp))
-            if (step.ar.isNotBlank()) {
-                key(idx) {
-                    val a = remember { Animatable(0f) }
-                    LaunchedEffect(Unit) { a.animateTo(1f, tween(700)) }
-                    Card(
-                        colors = CardDefaults.cardColors(containerColor = Color(0xFFF1F8E9)),
-                        modifier = Modifier.fillMaxWidth().graphicsLayer {
-                            alpha = a.value
-                            scaleX = 0.85f + 0.15f * a.value
-                            scaleY = 0.85f + 0.15f * a.value
-                            translationY = (1f - a.value) * 40f
-                        }
-                    ) { Arabic(step.ar, 34.sp, Modifier.padding(20.dp)) }
-                }
-                Spacer(Modifier.height(20.dp))
-            }
-            Text(text, style = MaterialTheme.typography.bodyLarge, fontSize = 18.sp, lineHeight = 28.sp)
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
+            Spacer(Modifier.height(8.dp))
+            StepBlocks(step, text, stage, reveal, 17.sp)
+            Spacer(Modifier.height(16.dp))
         }
+
+        // slider waktu / posisi pelajaran
+        if (steps.size > 1) {
+            Slider(
+                value = if (seeking) seekPos else idx.toFloat(),
+                onValueChange = { seeking = true; seekPos = it },
+                onValueChangeFinished = {
+                    idx = seekPos.roundToInt().coerceIn(0, steps.lastIndex)
+                    ended = false; seeking = false
+                },
+                valueRange = 0f..steps.lastIndex.toFloat(),
+                steps = steps.size - 2
+            )
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("≈ " + fmt(elapsed), style = MaterialTheme.typography.labelSmall)
+            Text("Langkah ${shownIdx + 1} dari ${steps.size}", style = MaterialTheme.typography.labelMedium)
+            Text("≈ " + fmt(total), style = MaterialTheme.typography.labelSmall)
+        }
+
         Row(
-            Modifier.fillMaxWidth().padding(top = 8.dp),
+            Modifier.fillMaxWidth().padding(vertical = 6.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            OutlinedButton(
-                enabled = idx > 0,
-                onClick = { shown = 0; idx-- }
-            ) { Text("‹ Sebelumnya") }
+            OutlinedButton(enabled = idx > 0, onClick = { ended = false; idx-- }) { Text("‹ Sebelumnya") }
             Button(onClick = {
-                if (!playing && idx == steps.lastIndex && shown >= step.text.length) idx = 0
+                if (!playing && ended) { idx = 0; ended = false }
                 playing = !playing
             }) { Text(if (playing) "Jeda" else "Putar") }
-            OutlinedButton(
-                enabled = idx < steps.lastIndex,
-                onClick = { shown = 0; idx++ }
-            ) { Text("Lanjut ›") }
+            OutlinedButton(enabled = idx < steps.lastIndex, onClick = { idx++ }) { Text("Lanjut ›") }
+        }
+
+        // slider kecepatan suara
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("Kecepatan ${"%.1f".format(speed)}x", style = MaterialTheme.typography.labelMedium,
+                modifier = Modifier.width(110.dp))
+            Slider(
+                value = speed,
+                onValueChange = { speed = it },
+                onValueChangeFinished = { if (playing) restart++ },
+                valueRange = 0.5f..1.5f,
+                steps = 9,
+                modifier = Modifier.weight(1f)
+            )
         }
     }
 }
